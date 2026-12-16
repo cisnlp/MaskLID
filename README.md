@@ -48,6 +48,22 @@ language set, and word macro F1 on the 18 subsets with word labels):
   `renormalize=True` then takes the softmax over those labels only.
 - `MaskLID` also accepts a model loaded with `fasttext.load_model`.
 
+## GPU
+
+`masklid_gpu.py` runs MaskLID on many texts at once on a GPU (needs `torch`). Same output as `masklid.py`.
+
+```python
+from masklid import MASKLID_BALANCED
+from masklid_gpu import GpuMaskLID
+
+g = GpuMaskLID("model_v4.bin", device="cuda")
+g.predict_codeswitch(texts, **MASKLID_BALANCED)  # for each text: (languages and their words, tokens, token labels)
+```
+
+- Checked on all 51,591 test texts of cs-lid-eval: same languages and token labels as `masklid.py`.
+- Speed with `MASKLID_BALANCED` on one RTX 2080 Ti: about 9,000 texts per second (`masklid.py`: about 175 on one CPU core).
+- It uses all labels of the model. `tokenizer="fasttext"` uses the model's own tokens.
+
 ## Citation
 
 If you find our method and code useful for your research, please cite:
